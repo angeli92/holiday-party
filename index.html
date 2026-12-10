@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday Party Celebration</title>
+  <style>
+    :root {
+      --red: #b22222;
+      --dark-red: #7e1515;
+      --green: #176b3a;
+      --cream: #fffaf0;
+      --gold: #d4a017;
+      --navy: #18324a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f0e6;
+      color: #243127;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 85px 20px 70px;
+      background:
+        linear-gradient(rgba(12, 65, 36, 0.78), rgba(126, 21, 21, 0.78)),
+        url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    header p {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 15px 0 0;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--navy);
+      text-align: center;
+      padding: 14px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      margin: 4px 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffe277;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px 60px;
+    }
+
+    section {
+      scroll-margin-top: 80px;
+      margin-bottom: 45px;
+    }
+
+    .welcome {
+      text-align: center;
+      background: var(--cream);
+      border-left: 8px solid var(--red);
+      border-right: 8px solid var(--green);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    h2 {
+      color: var(--dark-red);
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .schedule {
+      list-style: none;
+      max-width: 650px;
+      margin: 20px auto 0;
+      padding: 0;
+    }
+
+    .schedule li {
+      background: white;
+      padding: 15px 20px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border-left: 6px solid var(--green);
+      box-shadow: 0 2px 7px rgba(0,0,0,.07);
+    }
+
+    .time {
+      color: var(--red);
+      font-weight: bold;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      border-top: 7px solid var(--green);
+    }
+
+    .game-card:nth-child(even) {
+      border-top-color: var(--red);
+    }
+
+    .game-card .icon {
+      font-size: 3rem;
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    .game-card h3 {
+      text-align: center;
+      color: var(--navy);
+      margin: 8px 15px;
+      font-size: 1.35rem;
+    }
+
+    .game-card .content {
+      padding: 5px 22px 22px;
+    }
+
+    .game-card ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .note {
+      background: #fff4c4;
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 800px;
+      margin: 25px auto 0;
+      text-align: center;
+    }
+
+    .reminder {
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(135deg, var(--red), var(--green));
+      border-radius: 15px;
+    }
+
+    .reminder h2 {
+      color: white;
+    }
+
+    footer {
+      color: white;
+      text-align: center;
+      background: var(--navy);
+      padding: 25px 15px;
+    }
+
+    @media (max-width: 550px) {
+      .time {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      nav a {
+        margin: 4px 7px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🎄 Holiday Party 2026 🎄</h1>
+    <p>Join us for festive games, prizes, laughs, and holiday fun!</p>
+  </header>
+
+  <nav>
+    <a href="#details">Party Details</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#games">Game Rules</a>
+    <a href="#reminders">Reminders</a>
+  </nav>
+
+  <main>
+    <section id="details" class="welcome">
+      <h2>You're Invited!</h2>
+      <p>
+        Come celebrate the season with us! We will have games, prizes,
+        holiday cheer, and a White Elephant gift exchange.
+      </p>
+      <p>
+        <strong>Time:</strong> 12:00 PM–2:00 PM<br />
+        <strong>Date:</strong> Add your party date here<br />
+        <strong>Location:</strong> Add your party location here
+      </p>
+    </section>
+
+    <section id="schedule">
+      <h2>Party Schedule</h2>
+      <ul class="schedule">
+        <li><span class="time">12:00 PM</span> Arrival, food, and holiday music</li>
+        <li><span class="time">12:15 PM</span> Guess How Many Corks</li>
+        <li><span class="time">12:30 PM</span> Raffle Drawing</li>
+        <li><span class="time">12:45 PM</span> Ugly Holiday Sweater Contest</li>
+        <li><span class="time">1:15 PM</span> White Elephant Gift Exchange</li>
+        <li><span class="time">1:50 PM</span> Final prizes, photos, and closing</li>
+      </ul>
+    </section>
+
+    <section id="games">
+      <h2>Game Rules</h2>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="icon">🫙</div>
+          <h3>Guess How Many Corks</h3>
+          <div class="content">
+            <ul>
+              <li>Look at the container filled with corks.</li>
+              <li>Write your name and your best guess on the entry slip.</li>
+              <li>Only one guess per person unless the host announces otherwise.</li>
+              <li>The closest guess without going over wins.</li>
+              <li>In the event of a tie, a random drawing decides the winner.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="icon">🎟️</div>
+          <h3>Holiday Raffle</h3>
+          <div class="content">
+            <ul>
+              <li>Receive or earn a raffle ticket when you arrive.</li>
+              <li>Write your name clearly on your ticket.</li>
+              <li>Keep your ticket stub until the drawing.</li>
+              <li>When your name is called, claim your prize right away.</li>
+              <li>If a winner is not present, another ticket may be drawn.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="icon">🧥</div>
+          <h3>Ugly Holiday Sweater Contest</h3>
+          <div class="content">
+            <ul>
+              <li>Wear your funniest, brightest, or most festive holiday sweater.</li>
+              <li>All sweaters must be appropriate for the party.</li>
+              <li>Participants will show off their sweaters during judging.</li>
+              <li>Winners may be selected by applause, voting, or a judging panel.</li>
+              <li>Categories can include Ugliest, Funniest, and Most Creative.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="icon">🎁</div>
+          <h3>White Elephant Gift Exchange</h3>
+          <div class="content">
+            <ul>
+              <li>Bring one wrapped gift within the agreed price limit.</li>
+              <li>Keep gifts fun, appropriate, and suitable for all attendees.</li>
+              <li>Draw a number to determine turn order.</li>
+              <li>On your turn, choose a new gift or steal an opened gift.</li>
+              <li>A gift may be stolen up to 2 times, then it is “frozen.”</li>
+              <li>The first player gets one final optional turn after everyone has played.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>White Elephant Reminder:</strong>
+        Please bring one wrapped gift. Suggested value: <strong>\$15–\$25</strong>.
+        Do not put your name on the gift.
+      </div>
+    </section>
+
+    <section id="reminders" class="reminder">
+      <h2>Holiday Party Reminders</h2>
+      <p><strong>Time:</strong> 12:00 PM–2:00 PM</p>
+      <p>Bring your holiday spirit, your ugly sweater, and your wrapped White Elephant gift!</p>
+      <p>We can’t wait to celebrate with you. 🎉</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Happy Holidays! ✨</p>
+  </footer>
+</body>
+</html>
