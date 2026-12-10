@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday Party</title>
+
+  <style>
+    :root {
+      --navy: #0b1f33;
+      --navy-light: #163653;
+      --green: #0d6b4c;
+      --green-light: #16a36f;
+      --red: #c52d3e;
+      --cream: #fffaf3;
+      --gold: #f3c969;
+      --text: #1f2937;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, #e4f5ec 0%, transparent 28%),
+        radial-gradient(circle at bottom left, #fde8e8 0%, transparent 30%),
+        #f7f8fa;
+    }
+
+    /* Top Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 7%;
+      background: rgba(11, 31, 51, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a {
+      color: #dbeafe;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 22px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero Area */
+    header {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, rgba(6, 35, 51, 0.88), rgba(13, 107, 76, 0.76)),
+        url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85")
+        center / cover;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    header p {
+      max-width: 620px;
+      margin: 20px auto 0;
+      font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+      color: #f8fafc;
+    }
+
+    .time-pill {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 800;
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    main {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 72px 0 20px;
+      scroll-margin-top: 65px;
+    }
+
+    .section-label {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin: 14px auto 35px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    /* Schedule */
+    .schedule-card {
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(38, 54, 69, 0.1);
+    }
+
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .schedule-item:nth-child(odd) {
+      background: #f6fbf8;
+    }
+
+    .schedule-item + .schedule-item {
+      margin-top: 4px;
+    }
+
+    .schedule-time {
+      color: var(--red);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .schedule-event {
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Rules Tabs */
+    .tabs {
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 0 16px 40px rgba(38, 54, 69, 0.12);
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 15px;
+      background: #eef5f1;
+    }
+
+    .tab-button {
+      flex: 1;
+      min-width: 165px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      color: var(--navy);
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .tab-button:hover {
+      background: #dcece4;
+    }
+
+    .tab-button.active {
+      color: var(--white);
+      background: var(--green);
+      box-shadow: 0 6px 14px rgba(13, 107, 76, 0.25);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 42px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 20px;
+    }
+
+    .rule-icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      flex: 0 0 64px;
+      border-radius: 18px;
+      background: #e5f5ec;
+      font-size: 2rem;
+    }
+
+    .tab-content:nth-of-type(3) .rule-icon,
+    #raffle .rule-icon {
+      background: #fff0f1;
+    }
+
+    #sweater .rule-icon {
+      background: #fff5d6;
+    }
+
+    #white-elephant .rule-icon {
+      background: #efe9ff;
+    }
+
+    .rule-top h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.7rem;
+    }
+
+    .rule-top p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-list li {
+      position: relative;
+      padding: 15px 18px 15px 48px;
+      border: 1px solid #e6ebea;
+      border-radius: 13px;
+      background: #fbfdfc;
+    }
+
+    .rule-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 17px;
+      top: 13px;
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--green);
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .white-elephant-note {
+      margin-top: 25px;
+      padding: 18px;
+      border-radius: 14px;
+      color: #684a08;
+      background: #fff7d9;
+      border: 1px solid #f1dc88;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 70px;
+      padding: 35px 20px;
+      color: #cbd5e1;
+      text-align: center;
+      background: var(--navy);
+    }
+
+    footer strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--white);
+      font-size: 1.15rem;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        padding: 14px 5%;
+      }
+
+      .nav-links a {
+        margin-left: 10px;
+        font-size: 0.87rem;
+      }
+
+      .logo {
+        font-size: 0.95rem;
+      }
+
+      .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .tab-content {
+        padding: 27px 20px;
+      }
+
+      .rule-top {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a class="logo" href="#home">🎄 Holiday Party</a>
+
+    <div class="nav-links">
+      <a href="#schedule">Schedule</a>
+      <a href="#rules">Game Rules</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="hero-content">
+      <div class="tag">Celebrate the Season</div>
+      <h1>Holiday Party</h1>
+      <p>
+        Join us for festive games, gift swapping, prizes,
+        and plenty of holiday fun.
+      </p>
+      <div class="time-pill">12:00 PM – 2:00 PM</div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="schedule">
+      <p class="section-label">Party Timeline</p>
+      <h2>Today's Schedule</h2>
+      <p class="section-intro">
+        Be ready to have fun, participate, and win some holiday prizes.
+      </p>
+
+      <div class="schedule-card">
+        <div class="schedule-item">
+          <div class="schedule-time">12:00 PM</div>
+          <div class="schedule-event">Arrival, food, and holiday music</div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">12:00 PM</div>
+          <div class="schedule-event">Let the party begin!</div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">12:30 PM</div>
+          <div class="schedule-event">White Elephant Gift Exchange</div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">12:45 PM</div>
+          <div class="schedule-event">Ugly Holiday Sweater Contest</div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">1:15 PM</div>
+          <div class="schedule-event">Raffle Drawing and Guess How Many Corks</div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">1:50 PM</div>
+          <div class="schedule-event">Final prizes, photos, and closing</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <p class="section-label">How to Play</p>
+      <h2>Game Rules</h2>
+      <p class="section-intro">
+        Select a tab below to review the rules for each activity.
+      </p>
+
+      <div class="tabs">
+        <div class="tab-buttons" role="tablist">
+          <button class="tab-button active" onclick="openTab(event, 'white-elephant')" role="tab">
+            🎁 White Elephant
+          </button>
+
+          <button class="tab-button" onclick="openTab(event, 'sweater')" role="tab">
+            🧥 Sweater Contest
+          </button>
+
+          <button class="tab-button" onclick="openTab(event, 'raffle')" role="tab">
+            🎟️ Raffle
+          </button>
+
+          <button class="tab-button" onclick="openTab(event, 'corks')" role="tab">
+            🫙 Guess the Corks
+          </button>
+        </div>
+
+        <div id="white-elephant" class="tab-content active">
+          <div class="rule-top">
+            <div class="rule-icon">🎁</div>
+            <div>
+              <h3>White Elephant Gift Exchange</h3>
+              <p>Trade, steal, and enjoy the surprise!</p>
+            </div>
+          </div>
+
+          <ul class="rule-list">
+            <li>Bring one wrapped gift within the agreed price limit.</li>
+            <li>Keep gifts fun, appropriate, and suitable for all party guests.</li>
+            <li>Draw a number to determine the order of play.</li>
+            <li>On your turn, choose a new wrapped gift or steal an opened gift.</li>
+            <li>A gift can be stolen up to two times. After that, it is frozen and cannot be stolen again.</li>
+            <li>The first player gets one final optional turn after all gifts have been opened.</li>
+          </ul>
+
+          <div class="white-elephant-note">
+            Gift reminder: Please bring one wrapped White Elephant gift. Suggested value: \$15–\$25.
+          </div>
+        </div>
+
+        <div id="sweater" class="tab-content">
+          <div class="rule-top">
+            <div class="rule-icon">🧥</div>
+            <div>
+              <h3>Ugly Holiday Sweater Contest</h3>
+              <p>Bring your boldest holiday fashion.</p>
+            </div>
+          </div>
+
+          <ul class="rule-list">
+            <li>Wear your funniest, brightest, or most festive holiday sweater.</li>
+            <li>All sweaters must be appropriate for the party.</li>
+            <li>Participants will have a chance to show off their sweater.</li>
+            <li>Winners may be selected by applause, voting, or a judging panel.</li>
+            <li>Possible prizes may include Ugliest, Funniest, and Most Creative sweater.</li>
+          </ul>
+        </div>
+
+        <div id="raffle" class="tab-content">
+          <div class="rule-top">
+            <div class="rule-icon">🎟️</div>
+            <div>
+              <h3>Holiday Raffle</h3>
+              <p>Keep your ticket close—you may be a winner!</p>
+            </div>
+          </div>
+
+          <ul class="rule-list">
+            <li>Receive or earn a raffle ticket when you arrive.</li>
+            <li>Write your name clearly on the ticket.</li>
+            <li>Keep your ticket stub until the raffle drawing.</li>
+            <li>When your name is called, claim your prize right away.</li>
+            <li>If a winner is not present, another ticket may be drawn.</li>
+          </ul>
+        </div>
+
+        <div id="corks" class="tab-content">
+          <div class="rule-top">
+            <div class="rule-icon">🫙</div>
+            <div>
+              <h3>Guess How Many Corks</h3>
+              <p>Take your best guess and see who comes closest.</p>
+            </div>
+          </div>
+
+          <ul class="rule-list">
+            <li>Look carefully at the container filled with corks.</li>
+            <li>Write your name and your best guess on an entry slip.</li>
+            <li>One guess per person, unless the host announces otherwise.</li>
+            <li>The closest guess without going over wins.</li>
+            <li>If there is a tie, the winner will be selected by a random drawing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Happy Holidays! ✨</strong>
+    Thank you for celebrating with us.
+  </footer>
+
+  <script>
+    function openTab(event, tabName) {
+      const tabContents = document.querySelectorAll(".tab-content");
+      const tabButtons = document.querySelectorAll(".tab-button");
+
+      tabContents.forEach((content) => {
+        content.classList.remove("active");
+      });
+
+      tabButtons.forEach((button) => {
+        button.classList.remove("active");
+      });
+
+      document.getElementById(tabName).classList.add("active");
+      event.currentTarget.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
