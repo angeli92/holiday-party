@@ -485,6 +485,26 @@
         flex-basis: 60px;
         font-size: 2rem;
       }
+      .live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px auto 0;
+  padding: 12px 16px;
+  border: 4px solid var(--brown);
+  border-radius: 10px;
+  color: var(--brown);
+  background: var(--cream);
+  box-shadow: 5px 5px 0 rgba(85, 41, 38, 0.7);
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+  line-height: 1.6;
+}
+
+.live-clock strong {
+  color: var(--red);
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+}
     }
   </style>
 </head>
@@ -509,6 +529,10 @@
           <h1>Holiday Party!</h1>
           <p>Food • Games • Gifts • Prizes • Holiday Cheer</p>
           <div class="time-badge">12:00 PM — 2:00 PM</div>
+          <div class="live-clock">
+  <span>🕒 CURRENT TIME</span>
+  <strong id="clock">--:--:--</strong>
+</div>
         </div>
       </header>
 
@@ -592,8 +616,6 @@
                 <li>The first player gets one final optional turn.</li>
               </ul>
 
-              <div class="gift-note">
-                🎁 Gift Reminder: Bring one wrapped White Elephant gift. Suggested value: \$15–\$25.
               </div>
             </div>
 
@@ -608,10 +630,10 @@
 
               <ul class="rule-list">
                 <li>Wear your funniest or most festive holiday sweater.</li>
-                <li>All sweaters must be appropriate for the party.</li>
-                <li>Each participant gets a chance to show off their sweater.</li>
-                <li>Winners may be chosen by applause, votes, or judges.</li>
-                <li>Categories can include Ugliest, Funniest, and Most Creative.</li>
+                <li>Participant: Get a number sticker.</li>
+                <li>Voter: Place a sticker on the board under the matching number of your favorite ugly sweater .</li>
+                <li>Winners will be chosen by most stickers in the board.</li>
+                <li>Only one vote per person.</li>
               </ul>
             </div>
 
@@ -626,7 +648,6 @@
 
               <ul class="rule-list">
                 <li>Receive or earn a raffle ticket when you arrive.</li>
-                <li>Write your name clearly on the ticket.</li>
                 <li>Keep your ticket stub until the drawing.</li>
                 <li>When your name is called, claim your prize right away.</li>
                 <li>If the winner is not present, another ticket may be drawn.</li>
@@ -677,6 +698,20 @@
       document.getElementById(tabName).classList.add("active");
       event.currentTarget.classList.add("active");
     }
+    function updateClock() {
+  const now = new Date();
+
+  const time = now.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+
+  document.getElementById("clock").textContent = time;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
